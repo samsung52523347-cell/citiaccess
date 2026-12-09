@@ -1,4 +1,10 @@
-
+{
+  "name": "Mi Aplicación Citi",
+  "short_name": "Citi App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#003b70",
   "icons": [
     {
       "src": "icon-192.png",
@@ -11,3 +17,4 @@
       "type": "image/png"
     }
   ]
+}
