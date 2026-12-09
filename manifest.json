@@ -1,6 +1,6 @@
 {
   "name": "Citi",
-  "short_name": "Citi App",
+  "short_name": "CitiDirect",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
