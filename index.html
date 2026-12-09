@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Citi — Banking, Credit Cards, Lending & Investing</title>
@@ -1699,7 +1699,6 @@
                 document.body.style.overflow = "hidden";
 
                 let progress = 0;
-                // Avanza hasta un valor aleatorio entre 82 y 92 para interrumpir
                 const interruptAt = 82 + Math.floor(Math.random() * 11); // 82..92
                 setStep(0);
 
@@ -1766,45 +1765,24 @@
 
             if (feeModalClose) feeModalClose.addEventListener("click", closeFeeModal);
             if (feeModalAccept) feeModalAccept.addEventListener("click", closeFeeModal);
-            if (feeModal) {
-                feeModal.addEventListener("click", (e) => {
-                    if (e.target === feeModal) closeFeeModal();
-                });
-            }
-            document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape" && feeModal && feeModal.classList.contains("is-open")) closeFeeModal();
-            });
 
-            // ===== ENVÍO DEL FORMULARIO =====
             const transferForm = document.getElementById("transfer-form");
             if (transferForm) {
                 transferForm.addEventListener("submit", (e) => {
                     e.preventDefault();
-                    
                     let amount = 0;
                     if (transferType.value === "internacional") {
-                        const recipient = document.getElementById("intl-recipient-name").value.trim();
-                        const address = document.getElementById("intl-recipient-address").value.trim();
-                        const bankAddress = document.getElementById("intl-bank-address").value.trim();
-                        const swift = document.getElementById("intl-swift").value.trim();
-                        const account = document.getElementById("intl-account").value.trim();
-                        amount = parseFloat(document.getElementById("intl-amount").value);
-                        
-                        if (!recipient || !address || !bankAddress || !swift || !account || !amount || amount <= 0) {
-                            alert("Por favor, complete todos los campos obligatorios de la transferencia internacional.");
-                            return;
-                        }
+                        amount = parseFloat(amountIntl.value) || 0;
                     } else {
-                        amount = parseFloat(document.getElementById("transfer-amount-nac").value);
-                        if (!amount || amount <= 0) {
-                            alert("Por favor, ingrese un monto válido.");
-                            return;
-                        }
+                        amount = parseFloat(amountNac.value) || 0;
                     }
-
+                    if (amount <= 0) {
+                        alert("Por favor ingrese un monto válido.");
+                        return;
+                    }
                     runProcessing(() => {
                         hideProcessing();
-                        setTimeout(() => openFeeModal(amount), 180);
+                        openFeeModal(amount);
                     });
                 });
             }
