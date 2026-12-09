@@ -1,5 +1,5 @@
 {
-  "name": "Mi Aplicación Citi",
+  "name": "Citi",
   "short_name": "Citi App",
   "start_url": "./index.html",
   "display": "standalone",
