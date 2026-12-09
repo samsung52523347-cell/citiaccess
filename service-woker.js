@@ -1,7 +1,13 @@
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open('mi-app-cache').then((cache) => {
-      return cache.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png']);
+    caches.open('citi-app-cache').then((cache) => {
+      return cache.addAll([
+        './',
+        './index.html',
+        './manifest.json',
+        './icon-192.png',
+        './icon-512.png'
+      ]);
     })
   );
 });
