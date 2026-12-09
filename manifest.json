@@ -1,10 +1,10 @@
 {
-  "name": "Citi",
-  "short_name": "CitiDirect",
+  "name": "Citi Banking",
+  "short_name": "Citi",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#003b70",
+  "theme_color": "#001b75",
   "icons": [
     {
       "src": "icon-192.png",
